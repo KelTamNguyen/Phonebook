@@ -1,0 +1,8 @@
+PUT http://localhost:3001/api/persons/6b31f5cfc5f61fae7e88a7bc
+Content-type: application/json
+
+{
+    "name": "Foo Bar",
+    "number": "55",
+    "id": "6b31f5cfc5f61fae7e88a7bc"
+  }
