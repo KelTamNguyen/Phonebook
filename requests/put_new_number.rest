@@ -2,6 +2,6 @@ PUT http://localhost:3001/api/persons/6b324d13db61a9a2b4539ca2
 Content-type: application/json
 
 {
-    "name": "Foo",
-    "number": "109-123"
+    'name': 'Foo',
+    'number': '109-123'
   }

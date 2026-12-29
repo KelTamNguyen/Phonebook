@@ -1,12 +1,12 @@
-const mongoose = require("mongoose");
-mongoose.set("strictQuery", false);
+const mongoose = require('mongoose')
+mongoose.set('strictQuery', false)
 
-const url = process.env.MONGODB_URI;
+const url = process.env.MONGODB_URI
 
 mongoose
   .connect(url, { family: 4 })
-  .then((result) => console.log("connected to MongoDB"))
-  .catch((error) => console.log("Error connecting to MongoDB", error.message));
+  .then(() => console.log('connected to MongoDB'))
+  .catch((error) => console.log('Error connecting to MongoDB', error.message))
 
 const personSchema = new mongoose.Schema({
   name: {
@@ -27,20 +27,20 @@ const personSchema = new mongoose.Schema({
          * \d+ : final half containing at least one digit
          * $ : end of string
          */
-        const regex = /^(?=.{8,}$)\d{2,3}-\d+$/;
-        return regex.test(v);
+        const regex = /^(?=.{8,}$)\d{2,3}-\d+$/
+        return regex.test(v)
       },
       required: true,
     },
   },
-});
+})
 
-personSchema.set("toJSON", {
+personSchema.set('toJSON', {
   transform: (document, returnedObject) => {
-    returnedObject.id = returnedObject._id.toString();
-    delete returnedObject._id;
-    delete returnedObject.__v;
+    returnedObject.id = returnedObject._id.toString()
+    delete returnedObject._id
+    delete returnedObject.__v
   },
-});
+})
 
-module.exports = mongoose.model("Person", personSchema);
+module.exports = mongoose.model('Person', personSchema)
